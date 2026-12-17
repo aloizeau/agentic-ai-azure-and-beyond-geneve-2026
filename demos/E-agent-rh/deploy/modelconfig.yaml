@@ -1,0 +1,14 @@
+# La PASSERELLE, jamais un fournisseur : c'est ce qui rend la bascule vers une
+# inférence européenne invisible pour l'agent. gateway-key : clé virtuelle créée
+# par « Agent Ready ».
+apiVersion: kagent.dev/v1alpha2
+kind: ModelConfig
+metadata:
+  name: passerelle-rh
+spec:
+  provider: OpenAI
+  model: llm                       # ignoré : la passerelle choisit le déploiement
+  apiKeySecret: gateway-key
+  apiKeySecretKey: key
+  openAI:
+    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/agents/v1

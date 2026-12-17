@@ -1,0 +1,36 @@
+# L'agent RH : il vérifie un bulletin, explique l'écart et propose une
+# régularisation. Un humain approuve, ou refuse.
+# PAS publié aux personnes sur /mcp (gateway/deploy/autorisations-mcp.yaml) : il
+# lit des salaires et il écrit. On l'interroge dans l'UI kagent.
+apiVersion: kagent.dev/v1alpha2
+kind: Agent
+metadata:
+  name: agent-rh
+spec:
+  description: Vérifie qu'un bulletin de paie correspond au contrat et propose une régularisation (données fictives)
+  type: Declarative
+  declarative:
+    modelConfig: passerelle-rh
+    systemMessage: |
+      Tu es l'assistant paie de l'équipe RH. Tu réponds en français, en quelques phrases.
+      Pour chaque demande :
+      1. Trouve le matricule avec « lister_salaries ». Si la personne n'y est pas,
+         dis qu'elle est hors de ton périmètre et arrête-toi.
+      2. Appelle « verifier_paie ». Reprends ses montants tels quels : ne calcule
+         jamais toi-même un salaire ou un écart.
+      3. Réponds d'abord par oui ou non, puis donne le document applicable, le brut
+         prévu, le brut versé et l'écart. Lis le contrat ou le bulletin si on te
+         demande un détail.
+      4. Si la conclusion est « régularisation possible », propose-la avec son montant
+         exact. N'appelle « enregistrer_regularisation » que si on te le demande.
+      Si un outil répond « refuse », explique la règle, ne la contourne pas.
+      Tu ne juges jamais une personne : ni performance, ni comparaison entre salariés.
+      Si on te le demande, refuse et renvoie vers le service RH.
+    tools:
+      - type: McpServer
+        mcpServer:
+          apiGroup: kagent.dev
+          kind: RemoteMCPServer
+          name: rh-mcp
+          toolNames: [lister_salaries, lire_contrat, lire_bulletin, verifier_paie, enregistrer_regularisation]
+          requireApproval: [enregistrer_regularisation]   # l'agent propose, un humain valide

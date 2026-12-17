@@ -1,0 +1,22 @@
+{
+  "fictif": true,
+  "matricule": "RH-004",
+  "nom": "Paul T.",
+  "emploi": "Comptable",
+  "etablissement": "Paris",
+  "salaires": [
+    {
+      "document": "Contrat du 1er juin 2021",
+      "effet": "2021-06-01",
+      "brut_mensuel": "2900.00"
+    },
+    {
+      "document": "Avenant du 10 novembre 2026",
+      "effet": "2026-11-16",
+      "brut_mensuel": "3100.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 004 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 004",
+  "adresse": "4 rue Inventée, 00000 Ville-Fictive"
+}

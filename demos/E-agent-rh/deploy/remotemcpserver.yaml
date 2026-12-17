@@ -1,0 +1,8 @@
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: rh-mcp
+spec:
+  description: Contrats, bulletins et régularisations de l'équipe __EQUIPE__ (données fictives)
+  url: http://rh-mcp.__EQUIPE__.svc.cluster.local:8080/mcp
+  protocol: STREAMABLE_HTTP

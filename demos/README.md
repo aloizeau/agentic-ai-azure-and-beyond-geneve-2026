@@ -12,6 +12,7 @@ PowerShell (Windows PowerShell 5.1 or PowerShell 7), `az`, `kubectl`, `terraform
 | B — « Agent Ready » : l'équipe IA prépare, l'équipe de dev déploie | the AI team's GitHub pipeline (approval, Terraform per team) creates identities, storage, rights, namespace and the team repository; the dev team's two pipelines (image → registry, then deployment) call the AI team's reusable workflows; the gateway discovers the team's MCP server; LibreChat answers from the team's documents | [B-agent-equipe](B-agent-equipe/README.md) |
 | C — NeMo Guardrails : le socle standard | two layers (native regex + NeMo webhook), before/after on the same prompts, fail-closed | [C-nemo-guardrails](C-nemo-guardrails/README.md) |
 | D — Un agent d'exploitation autour des MCP d'entreprise | same « Agent Ready » process; Azure MCP Server (read-only, Workload Identity) and Microsoft Learn published by the AI team behind `/agents/mcp-entreprise` (team key, tools per team); the dev team pushes its own GitHub tickets layer and agent; the agent diagnoses AKS, cites Learn, a human approves the issue | [D-agent-ops](D-agent-ops/README.md) |
+| E — Un agent RH et l'identité managée de son pod (not in the Geneva talk) | fictitious contracts and payslips in a keyless storage account, read with the pod's managed identity; Azure refuses any write outside its container; the agent finds a 150 € gap, a human refuses then approves the correction | [E-agent-rh](E-agent-rh/README.md) |
 
 Shared helpers: [`lib.ps1`](lib.ps1) (gateway port-forward, Entra token, chat and MCP calls through the gateway).
 

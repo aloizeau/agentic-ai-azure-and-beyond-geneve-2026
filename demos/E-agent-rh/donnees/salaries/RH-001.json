@@ -1,0 +1,22 @@
+{
+  "fictif": true,
+  "matricule": "RH-001",
+  "nom": "Camille M.",
+  "emploi": "Chargée de communication",
+  "etablissement": "Paris",
+  "salaires": [
+    {
+      "document": "Contrat du 1er mars 2024",
+      "effet": "2024-03-01",
+      "brut_mensuel": "3050.00"
+    },
+    {
+      "document": "Avenant du 12 octobre 2026",
+      "effet": "2026-11-01",
+      "brut_mensuel": "3200.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 001 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 001",
+  "adresse": "1 rue Inventée, 00000 Ville-Fictive"
+}

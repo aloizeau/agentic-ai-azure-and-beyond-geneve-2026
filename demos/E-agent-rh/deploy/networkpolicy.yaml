@@ -1,0 +1,25 @@
+# Qui peut joindre les outils RH : le pod de l'agent RH et le contrôleur kagent
+# (tools/list). Ni la passerelle, ni les autres pods du namespace.
+# Les sorties sont déjà bornées par « equipe-sorties » (Agent Ready).
+# VÉRIFIER (D-7) : labels des pods, chart kagent 0.10.1
+#   kubectl get pods -n __EQUIPE__ --show-labels   (agent : app=kagent, kagent=agent-rh)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rh-mcp-entrees
+spec:
+  podSelector:
+    matchLabels: { app: rh-mcp }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: kagent, kagent: agent-rh }
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kagent }
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kagent
+              app.kubernetes.io/component: controller
+      ports:
+        - { port: 8080, protocol: TCP }

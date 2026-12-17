@@ -1,0 +1,17 @@
+{
+  "fictif": true,
+  "matricule": "RH-006",
+  "nom": "Jeanne D.",
+  "emploi": "Responsable de site",
+  "etablissement": "Lyon",
+  "salaires": [
+    {
+      "document": "Contrat du 1er février 2020",
+      "effet": "2020-02-01",
+      "brut_mensuel": "4100.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 006 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 006",
+  "adresse": "6 rue Inventée, 00000 Ville-Fictive"
+}

@@ -1,0 +1,17 @@
+{
+  "fictif": true,
+  "matricule": "RH-002",
+  "nom": "Noah B.",
+  "emploi": "Développeur",
+  "etablissement": "Paris",
+  "salaires": [
+    {
+      "document": "Contrat du 2 septembre 2022",
+      "effet": "2022-09-02",
+      "brut_mensuel": "3600.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 002 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 002",
+  "adresse": "2 rue Inventée, 00000 Ville-Fictive"
+}
