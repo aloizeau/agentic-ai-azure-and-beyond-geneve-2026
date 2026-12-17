@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rh-mcp
+  labels: { app: rh-mcp }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: rh-mcp }
+  template:
+    metadata:
+      labels:
+        app: rh-mcp
+        azure.workload.identity/use: "true"   # le webhook projette le jeton fédéré
+    spec:
+      serviceAccountName: rh-mcp
+      automountServiceAccountToken: false     # pas d'accès à l'API Kubernetes ; le jeton fédéré est un autre volume
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: rh-mcp
+          image: rh-mcp
+          ports:
+            - { name: mcp, containerPort: 8080 }
+          env:
+            - { name: STORAGE_ACCOUNT, value: __STORAGE__ }
+            - { name: CONTENEUR_DOSSIERS, value: dossiers-rh }
+            - { name: CONTENEUR_REGULARISATIONS, value: regularisations }
+            - { name: PERIMETRE, value: Paris }        # l'établissement que l'agent peut consulter
+            - { name: PLAFOND_EUR, value: "500.00" }   # au-delà : un gestionnaire de paie
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          readinessProbe:
+            tcpSocket: { port: mcp }
+            periodSeconds: 5
+---
+# PAS de label agentic.io/publier-mcp : ces outils ne sont pas publiés sur
+# /mcp-equipes. Sinon, toute personne du tenant lirait les salaires dans LibreChat.
+apiVersion: v1
+kind: Service
+metadata:
+  name: rh-mcp
+  labels: { app: rh-mcp }
+spec:
+  selector: { app: rh-mcp }
+  ports:
+    - { name: mcp, port: 8080, targetPort: mcp }
