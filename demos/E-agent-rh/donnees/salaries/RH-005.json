@@ -1,0 +1,17 @@
+{
+  "fictif": true,
+  "matricule": "RH-005",
+  "nom": "Lina K.",
+  "emploi": "Assistante de direction",
+  "etablissement": "Paris",
+  "salaires": [
+    {
+      "document": "Contrat du 3 avril 2023",
+      "effet": "2023-04-03",
+      "brut_mensuel": "2700.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 005 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 005",
+  "adresse": "5 rue Inventée, 00000 Ville-Fictive"
+}

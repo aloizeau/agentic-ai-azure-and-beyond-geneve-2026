@@ -1,0 +1,22 @@
+{
+  "fictif": true,
+  "matricule": "RH-003",
+  "nom": "Inès R.",
+  "emploi": "Juriste",
+  "etablissement": "Paris",
+  "salaires": [
+    {
+      "document": "Contrat du 15 janvier 2025",
+      "effet": "2025-01-15",
+      "brut_mensuel": "3400.00"
+    },
+    {
+      "document": "Avenant du 20 novembre 2026",
+      "effet": "2026-12-01",
+      "brut_mensuel": "3650.00"
+    }
+  ],
+  "numero_securite_sociale": "0 00 00 00 000 003 00",
+  "iban": "FR00 0000 0000 0000 0000 0000 003",
+  "adresse": "3 rue Inventée, 00000 Ville-Fictive"
+}
